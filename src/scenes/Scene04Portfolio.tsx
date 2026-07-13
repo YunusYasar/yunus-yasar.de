@@ -114,6 +114,12 @@ export function Scene04Portfolio() {
         transformOrigin: 'center center',
         filter: 'brightness(1)',
       })
+      // Höhe des Info-Blocks VOR dem absolute-Umschalten reservieren, sonst
+      // kollabiert er (mobil) und die Karten überlappen den Text.
+      const infoParent = infos[0].parentElement
+      const maxInfoHeight = Math.max(...infos.map((el) => el.offsetHeight))
+      if (infoParent) gsap.set(infoParent, { height: maxInfoHeight })
+
       gsap.set(infos, { position: 'absolute', top: 0, left: 0, right: 0 })
       gsap.set(infos, { autoAlpha: 0 })
       gsap.set(infos[0], { autoAlpha: 1 })

@@ -135,10 +135,10 @@ export function Scene06Reveal() {
           <video
             ref={videoRef}
             className="h-full w-full object-cover"
-            autoPlay
             muted
             loop
             playsInline
+            preload="none"
             onError={() => setVideoFailed(true)}
           >
             <source src="/assets/reveal-loop.webm" type="video/webm" />
