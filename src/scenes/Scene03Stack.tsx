@@ -16,6 +16,8 @@ interface StackCard {
   title: string
   body: string
   Icon: IconComponent
+  /** Individuelle Higgsfield-Textur pro Karte (einheitlicher Stil, eigenes Motiv). */
+  bg: string
 }
 
 const CARDS: StackCard[] = [
@@ -24,30 +26,35 @@ const CARDS: StackCard[] = [
     title: 'Claude Code',
     body: 'KI-gestützte Entwicklung direkt im Terminal. Mein wichtigstes Werkzeug.',
     Icon: IconTerminal,
+    bg: '/assets/card-terminal.webp',
   },
   {
     kicker: 'Werkzeug 02',
     title: 'KI-Agenten',
     body: 'Autonome Helfer, die Aufgaben nicht nur anfangen, sondern zu Ende denken.',
     Icon: IconAgent,
+    bg: '/assets/card-agents.webp',
   },
   {
     kicker: 'Werkzeug 03',
     title: 'Websites',
     body: 'Schnelle, präzise Web-Erlebnisse. Von der Idee bis zum Deploy.',
     Icon: IconGlobe,
+    bg: '/assets/card-web.webp',
   },
   {
     kicker: 'Werkzeug 04',
     title: 'Apps',
     body: 'Vom Prototyp zum Produkt. Mobile-first, ohne Umwege.',
     Icon: IconDevice,
+    bg: '/assets/card-apps.webp',
   },
   {
     kicker: 'Werkzeug 05',
     title: 'Automatisierungs-Pipelines',
     body: 'Daten fließen, Posts erscheinen, Systeme arbeiten — während du schläfst.',
     Icon: IconPipeline,
+    bg: '/assets/card-pipeline.webp',
   },
 ]
 
@@ -141,7 +148,7 @@ export function Scene03Stack() {
               }}
               data-cursor="hover"
               className="relative flex aspect-[3/4] w-[320px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-mint/20 bg-cover bg-center p-6"
-              style={{ backgroundImage: "url('/assets/card-glow.webp')" }}
+              style={{ backgroundImage: `url('${card.bg}')` }}
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
