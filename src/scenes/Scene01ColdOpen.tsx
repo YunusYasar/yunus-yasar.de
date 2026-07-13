@@ -4,7 +4,8 @@ import { useScrollScene } from '../hooks/useScrollScene'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { WordReveal } from './shared/WordReveal'
 
-const HEADLINE = 'Alles beginnt mit einem Funken.'
+const HEADLINE = 'Hi, ich bin Yunus. Ich baue digitale Systeme.'
+const SUBLINE = 'Websites. Apps. Automatisierung. Ein Kopf dahinter.'
 
 /**
  * Szene 1 — Cold Open (DESIGN.md #5)
@@ -17,6 +18,7 @@ export function Scene01ColdOpen() {
   const sectionRef = useRef<HTMLElement>(null)
   const orbRef = useRef<HTMLDivElement>(null)
   const wordRefs = useRef<HTMLSpanElement[]>([])
+  const sublineRef = useRef<HTMLParagraphElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
 
   const prefersReducedMotion = useReducedMotion()
@@ -25,6 +27,7 @@ export function Scene01ColdOpen() {
     sectionRef,
     (tl) => {
       gsap.set(wordRefs.current, { opacity: 0, y: 28, filter: 'blur(6px)' })
+      gsap.set(sublineRef.current, { opacity: 0, y: 16 })
 
       tl.to(wordRefs.current, {
         opacity: 1,
@@ -34,6 +37,7 @@ export function Scene01ColdOpen() {
         stagger: 0.35,
         ease: 'power2.out',
       })
+        .to(sublineRef.current, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, '+=0.2')
         .to(orbRef.current, { scale: 1.15, duration: 1.2, ease: 'power2.out' }, '+=0.4')
         .to(hintRef.current, { opacity: 0, duration: 0.6, ease: 'power2.out' }, '<')
     },
@@ -90,9 +94,17 @@ export function Scene01ColdOpen() {
       />
 
       <div className="relative z-10 flex flex-col items-center gap-12 px-6 text-center">
-        <h1 className="max-w-5xl font-display font-bold leading-[1.05] tracking-tight text-cream text-[clamp(2.5rem,6.5vw,5.5rem)]">
-          <WordReveal text={HEADLINE} wordRefs={wordRefs} />
-        </h1>
+        <div className="flex flex-col items-center gap-6">
+          <h1 className="max-w-5xl font-display font-bold leading-[1.05] tracking-tight text-cream text-[clamp(2.25rem,6vw,5rem)]">
+            <WordReveal text={HEADLINE} wordRefs={wordRefs} />
+          </h1>
+          <p
+            ref={sublineRef}
+            className="font-mono text-sm uppercase tracking-[0.2em] text-muted sm:text-base"
+          >
+            {SUBLINE}
+          </p>
+        </div>
 
         <div ref={orbRef} className="relative h-[200px] w-[200px]">
           <div
