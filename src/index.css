@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Fontsource: Space Grotesk (Display) */
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+
+/* Fontsource: Inter (Body) */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/700.css";
+
+/* Fontsource: JetBrains Mono (Terminal/Labels) */
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  /* Farbwelt — DESIGN.md #2 */
+  --color-ink: #050508;
+  --color-ink-2: #0a0a12;
+  --color-mint: #00e5a0;
+  --color-violet: #7c5cff;
+  --color-cream: #f4f4f0;
+  --color-muted: #8a8a96;
+  --color-glow-mint: rgba(0, 229, 160, 0.35);
+  --color-glow-violet: rgba(124, 92, 255, 0.25);
+
+  /* Typografie — DESIGN.md #3 */
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
+  --font-body: "Inter", "Inter Fallback", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+}
+
+html {
+  background-color: var(--color-ink);
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-mint);
+  color: var(--color-ink);
+}
+
+/* Standard-Cursor bleibt sichtbar als Fallback — CustomCursor legt sich nur
+   optisch darüber und deaktiviert sich selbst auf Touch-Geräten. */
