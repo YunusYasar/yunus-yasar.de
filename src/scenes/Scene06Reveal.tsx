@@ -16,7 +16,6 @@ export function Scene06Reveal() {
   const sectionRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const darkenRef = useRef<HTMLDivElement>(null)
-  const labelRef = useRef<HTMLSpanElement>(null)
   const introRef = useRef<HTMLParagraphElement>(null)
   const blurRef = useRef<HTMLDivElement>(null)
   const photoWrapRef = useRef<HTMLDivElement>(null)
@@ -69,7 +68,6 @@ export function Scene06Reveal() {
 
       // Initial-Unsichtbarkeit NUR hier (läuft nur, wenn Motion erlaubt ist —
       // ohne JS/Reduced-Motion bleibt alles in seinem sichtbaren Grundzustand).
-      tl.set(labelRef.current, { opacity: 0, y: 12 })
       tl.set(introRef.current, { opacity: 0 })
       tl.set(photoWrapRef.current, { opacity: 0, scale: 0.6 })
       tl.set(blurRef.current, { opacity: 1 })
@@ -79,11 +77,9 @@ export function Scene06Reveal() {
       tl.set(lines, { opacity: 0, y: 16 })
       tl.set(missionRef.current, { opacity: 0, y: 24 })
 
-      // (1) Mono-Label + Intro-Satz fadet ein und wieder aus
-      tl.to(labelRef.current, { opacity: 1, y: 0, duration: 0.6 })
-      tl.to(introRef.current, { opacity: 1, duration: 0.6 }, '<0.1')
+      // (1) Intro-Satz fadet ein und wieder aus
+      tl.to(introRef.current, { opacity: 1, duration: 0.6 })
       tl.to(introRef.current, { opacity: 0, duration: 0.6 }, '+=0.5')
-      tl.to(labelRef.current, { opacity: 0, duration: 0.4 }, '<')
 
       // (2) Knoten + Verbindungslinien laufen zur Bildmitte zusammen (gescrubbt)
       SCATTERED_NODES.forEach((start, i) => {
@@ -194,10 +190,7 @@ export function Scene06Reveal() {
       </svg>
 
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
-        <span ref={labelRef} className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          Szene 06 — Die Enthüllung
-        </span>
-        <p ref={introRef} className="mt-6 max-w-md font-display text-2xl text-cream md:text-3xl">
+        <p ref={introRef} className="max-w-md font-display text-2xl text-cream md:text-3xl">
           Hinter jedem Workflow…
         </p>
 
@@ -234,7 +227,7 @@ export function Scene06Reveal() {
             className="relative h-[min(60vw,420px)] w-[min(60vw,420px)] overflow-hidden rounded-full shadow-[0_0_60px_var(--color-glow-mint)]"
           >
             <img
-              src="/portrait-anzug-studio.jpeg"
+              src="/assets/portrait-reveal.jpg"
               alt="Yunus Yasar"
               className="h-full w-full object-cover"
             />

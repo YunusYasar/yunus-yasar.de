@@ -72,9 +72,6 @@ export function Scene05Startup() {
       <div className="relative mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div ref={heroRef} className="flex flex-col gap-8">
           <div className="flex flex-col gap-4">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-              Szene 05 — Das Startup
-            </span>
             <h2 className="font-display text-4xl text-cream sm:text-5xl lg:text-6xl">
               Social Media Assistant.
             </h2>

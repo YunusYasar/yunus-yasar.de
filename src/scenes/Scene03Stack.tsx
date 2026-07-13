@@ -58,7 +58,6 @@ const CARDS: StackCard[] = [
  */
 export function Scene03Stack() {
   const sectionRef = useRef<HTMLElement>(null)
-  const labelRef = useRef<HTMLSpanElement>(null)
   const headlineRef = useRef<HTMLHeadingElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<Array<HTMLDivElement | null>>([])
@@ -71,7 +70,6 @@ export function Scene03Stack() {
       const total = 10
       const cards = cardRefs.current.filter((el): el is HTMLDivElement => el !== null)
 
-      gsap.set(labelRef.current, { opacity: 0, y: 12 })
       gsap.set(headlineRef.current, { opacity: 0, y: 24 })
       gsap.set(trackRef.current, { xPercent: 100 })
       gsap.set(cards, {
@@ -79,8 +77,7 @@ export function Scene03Stack() {
         borderColor: 'rgba(0,229,160,0.2)',
       })
 
-      tl.to(labelRef.current, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 0)
-        .to(headlineRef.current, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 0.1)
+      tl.to(headlineRef.current, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 0.1)
         .to(trackRef.current, { xPercent: -100, duration: total, ease: 'none' }, 0)
 
       cards.forEach((card, index) => {
@@ -124,12 +121,9 @@ export function Scene03Stack() {
       />
 
       <div className="relative z-10 px-6 sm:px-10">
-        <span ref={labelRef} className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          Szene 03 — Werkzeuge
-        </span>
         <h2
           ref={headlineRef}
-          className="mt-3 font-display text-5xl font-bold tracking-tight text-cream sm:text-6xl lg:text-7xl"
+          className="font-display text-5xl font-bold tracking-tight text-cream sm:text-6xl lg:text-7xl"
         >
           Der Stack.
         </h2>

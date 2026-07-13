@@ -157,9 +157,6 @@ export function Scene04Portfolio() {
       className="relative min-h-screen overflow-hidden bg-ink px-6 py-24 lg:px-16"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 text-center lg:text-left">
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          Szene 04 — Das Werk
-        </span>
         <h2 className="font-display text-4xl text-cream sm:text-5xl lg:text-6xl">
           Sieben Projekte. Sieben Geschichten.
         </h2>

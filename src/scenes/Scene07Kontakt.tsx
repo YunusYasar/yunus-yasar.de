@@ -12,7 +12,6 @@ import { ContactForm } from './shared6/ContactForm'
  */
 export function Scene07Kontakt() {
   const sectionRef = useRef<HTMLElement>(null)
-  const labelRef = useRef<HTMLSpanElement>(null)
   const headlineRef = useRef<HTMLHeadingElement>(null)
   const sublineRef = useRef<HTMLParagraphElement>(null)
   const formWrapRef = useRef<HTMLDivElement>(null)
@@ -33,12 +32,11 @@ export function Scene07Kontakt() {
       })
 
       tl.set(
-        [labelRef.current, headlineRef.current, sublineRef.current, formWrapRef.current, footerRef.current],
+        [headlineRef.current, sublineRef.current, formWrapRef.current, footerRef.current],
         { opacity: 0, y: 24 },
       )
 
-      tl.to(labelRef.current, { opacity: 1, y: 0, duration: 0.5 })
-      tl.to(headlineRef.current, { opacity: 1, y: 0, duration: 0.6 }, '-=0.25')
+      tl.to(headlineRef.current, { opacity: 1, y: 0, duration: 0.6 })
       tl.to(sublineRef.current, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
       tl.to(formWrapRef.current, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
       tl.to(footerRef.current, { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
@@ -52,10 +50,7 @@ export function Scene07Kontakt() {
       className="relative flex min-h-screen flex-col items-center justify-center gap-16 bg-ink/80 px-6 py-24"
     >
       <div className="flex w-full max-w-xl flex-col items-center text-center">
-        <span ref={labelRef} className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          Szene 07 — Lass uns bauen
-        </span>
-        <h2 ref={headlineRef} className="mt-6 font-display text-4xl text-cream md:text-6xl">
+        <h2 ref={headlineRef} className="font-display text-4xl text-cream md:text-6xl">
           Lass uns etwas bauen.
         </h2>
         <p ref={sublineRef} className="mt-6 max-w-md text-base text-muted md:text-lg">
@@ -89,6 +84,14 @@ export function Scene07Kontakt() {
             className="transition-colors hover:text-mint"
           >
             kontakt@yunus-yasar.de
+          </a>
+        </div>
+        <div className="flex gap-4 font-mono text-xs uppercase tracking-[0.1em] text-muted">
+          <a href="/impressum.html" data-cursor="hover" className="transition-colors hover:text-mint">
+            Impressum
+          </a>
+          <a href="/datenschutz.html" data-cursor="hover" className="transition-colors hover:text-mint">
+            Datenschutz
           </a>
         </div>
       </div>
