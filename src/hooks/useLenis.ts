@@ -3,6 +3,13 @@ import Lenis from 'lenis'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import { useReducedMotion } from './useReducedMotion'
 
+/** Aktive Lenis-Instanz für programmatisches Scrollen (z.B. Header-Buttons). */
+let activeLenis: Lenis | null = null
+
+export function getLenis(): Lenis | null {
+  return activeLenis
+}
+
 /**
  * Initialisiert Lenis für sanftes Scrollen und koppelt es an den GSAP-Ticker,
  * damit ScrollTrigger auf jeden Lenis-Frame reagiert (DESIGN.md #4, #7).
@@ -17,6 +24,7 @@ export function useLenis() {
     const lenis = new Lenis({
       lerp: 0.1,
     })
+    activeLenis = lenis
 
     lenis.on('scroll', ScrollTrigger.update)
 
@@ -30,6 +38,7 @@ export function useLenis() {
     return () => {
       gsap.ticker.remove(onTick)
       lenis.destroy()
+      activeLenis = null
     }
   }, [prefersReducedMotion])
 }

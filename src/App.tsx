@@ -1,5 +1,6 @@
 import { CustomCursor } from './components/CustomCursor'
 import { ParticleField } from './components/ParticleField'
+import { SiteHeader } from './components/SiteHeader'
 import { useLenis } from './hooks/useLenis'
 import { Scene01ColdOpen } from './scenes/Scene01ColdOpen'
 import { Scene02Funke } from './scenes/Scene02Funke'
@@ -16,6 +17,7 @@ function App() {
     <>
       <ParticleField />
       <CustomCursor />
+      <SiteHeader />
       <div className="relative z-10">
         <Scene01ColdOpen />
         <Scene02Funke />

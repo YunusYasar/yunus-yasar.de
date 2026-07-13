@@ -46,6 +46,7 @@ export function Scene07Kontakt() {
 
   return (
     <section
+      id="kontakt"
       ref={sectionRef}
       className="relative flex min-h-screen flex-col items-center justify-center gap-16 bg-ink/80 px-6 py-24"
     >
