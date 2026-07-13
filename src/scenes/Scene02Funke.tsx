@@ -24,11 +24,11 @@ const NODES: GraphNode[] = [
   { id: 'c', x: 770, y: 260, shape: 'circle' },
   { id: 'd', x: 430, y: 540, shape: 'circle' },
   { id: 'e', x: 770, y: 540, shape: 'circle' },
-  { id: 'trigger', x: 230, y: 160, shape: 'rect', label: 'Trigger' },
-  { id: 'agent', x: 600, y: 60, shape: 'rect', label: 'Agent' },
-  { id: 'email', x: 970, y: 160, shape: 'rect', label: 'E-Mail' },
-  { id: 'post', x: 270, y: 660, shape: 'rect', label: 'Post' },
-  { id: 'done', x: 930, y: 660, shape: 'rect', label: 'Done' },
+  { id: 'trigger', x: 230, y: 160, shape: 'rect', label: 'Idee' },
+  { id: 'agent', x: 600, y: 60, shape: 'rect', label: 'Code' },
+  { id: 'email', x: 970, y: 160, shape: 'rect', label: 'Test' },
+  { id: 'post', x: 270, y: 660, shape: 'rect', label: 'Deploy' },
+  { id: 'done', x: 930, y: 660, shape: 'rect', label: 'Live' },
 ]
 
 const EDGES: GraphEdge[] = [
