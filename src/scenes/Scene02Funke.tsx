@@ -124,9 +124,9 @@ export function Scene02Funke() {
         <div className="z-10 max-w-md lg:flex-1">
           <h2
             ref={headlineRef}
-            className="font-display text-5xl font-bold tracking-tight text-cream sm:text-6xl lg:text-7xl"
+            className="font-display text-4xl text-cream sm:text-5xl lg:text-6xl"
           >
-            Der Funke.
+            Wie alles begann.
           </h2>
           <WordReveal
             text={PARAGRAPH}

@@ -120,10 +120,10 @@ export function Scene03Stack() {
         className="absolute inset-0 h-full w-full object-cover opacity-25"
       />
 
-      <div className="relative z-10 px-6 sm:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-16">
         <h2
           ref={headlineRef}
-          className="font-display text-5xl font-bold tracking-tight text-cream sm:text-6xl lg:text-7xl"
+          className="font-display text-4xl text-cream sm:text-5xl lg:text-6xl"
         >
           Der Stack.
         </h2>
