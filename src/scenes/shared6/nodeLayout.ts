@@ -37,3 +37,42 @@ export function targetRingNodes(radius = 30, centerX = 50, centerY = 50): NodePo
     }
   })
 }
+
+export interface StardustParticle {
+  /** Position in % des Halo-Containers. */
+  xPct: number
+  yPct: number
+  /** Durchmesser in px. */
+  size: number
+  /** Twinkle-Verzögerung/-Dauer in s. */
+  delay: number
+  duration: number
+  color: 'mint' | 'violet' | 'cream'
+  baseOpacity: number
+}
+
+/** Deterministische Pseudo-Zufallszahl (stabil über Re-Renders, kein Math.random). */
+function pseudoRandom(index: number, salt: number): number {
+  const v = Math.sin(index * 127.1 + salt * 311.7) * 43758.5453
+  return v - Math.floor(v)
+}
+
+/**
+ * „Sternenstaub"-Kranz um das Foto: viele winzige, unregelmäßig verteilte
+ * Lichtpartikel auf einem Ring (statt weniger großer Punkte).
+ */
+export function stardustHalo(count = 44, radiusPct = 46, jitterPct = 4): StardustParticle[] {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = (i / count) * Math.PI * 2 + (pseudoRandom(i, 1) - 0.5) * 0.25
+    const radius = radiusPct + (pseudoRandom(i, 2) - 0.5) * 2 * jitterPct
+    return {
+      xPct: 50 + Math.cos(angle) * radius,
+      yPct: 50 + Math.sin(angle) * radius,
+      size: 1.5 + pseudoRandom(i, 3) * 2.5,
+      delay: pseudoRandom(i, 4) * 4,
+      duration: 2.5 + pseudoRandom(i, 5) * 3,
+      color: i % 7 === 3 ? 'violet' : i % 3 === 0 ? 'cream' : 'mint',
+      baseOpacity: 0.5 + pseudoRandom(i, 6) * 0.5,
+    }
+  })
+}

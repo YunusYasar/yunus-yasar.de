@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useScrollScene } from '../hooks/useScrollScene'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import { SCATTERED_NODES, targetRingNodes } from './shared6/nodeLayout'
+import { SCATTERED_NODES, stardustHalo } from './shared6/nodeLayout'
 
 /**
  * Szene 6 — Die Enthüllung (DESIGN.md #5, #6)
@@ -10,7 +10,7 @@ import { SCATTERED_NODES, targetRingNodes } from './shared6/nodeLayout'
  * Foto: NUR CSS/GSAP animiert (opacity, scale, Glow) — nie generativ verändert.
  */
 
-const RING_TARGETS = targetRingNodes()
+const STARDUST = stardustHalo()
 
 export function Scene06Reveal() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -24,7 +24,7 @@ export function Scene06Reveal() {
   const headlineNameRef = useRef<HTMLHeadingElement>(null)
   const lineRefs = useRef<Array<HTMLSpanElement | null>>([])
   const missionRef = useRef<HTMLParagraphElement>(null)
-  const circleRefs = useRef<Array<SVGCircleElement | null>>([])
+  const svgRef = useRef<SVGSVGElement>(null)
   const connectorRefs = useRef<Array<SVGLineElement | null>>([])
 
   const prefersReducedMotion = useReducedMotion()
@@ -81,37 +81,23 @@ export function Scene06Reveal() {
       tl.to(introRef.current, { opacity: 1, duration: 0.6 })
       tl.to(introRef.current, { opacity: 0, duration: 0.6 }, '+=0.5')
 
-      // (2) Knoten + Verbindungslinien laufen zur Bildmitte zusammen (gescrubbt)
-      SCATTERED_NODES.forEach((start, i) => {
-        const target = RING_TARGETS[i]
-        const proxy = { x: start.x, y: start.y }
-        const circle = circleRefs.current[i]
-        const line = connectorRefs.current[i]
-
-        tl.to(
-          proxy,
-          {
-            x: target.x,
-            y: target.y,
-            duration: 1.4,
-            ease: 'power2.inOut',
-            onUpdate: () => {
-              circle?.setAttribute('cx', proxy.x.toFixed(2))
-              circle?.setAttribute('cy', proxy.y.toFixed(2))
-              line?.setAttribute('x1', proxy.x.toFixed(2))
-              line?.setAttribute('y1', proxy.y.toFixed(2))
-            },
-          },
-          '<',
-        )
+      // (2) Energielinien zeichnen sich von außen zur Bildmitte (gescrubbt)
+      const energyLines = connectorRefs.current.filter((el): el is SVGLineElement => el !== null)
+      tl.set(energyLines, { attr: { 'stroke-dashoffset': 1 } }, 0)
+      tl.to(energyLines, {
+        attr: { 'stroke-dashoffset': 0 },
+        duration: 1.4,
+        stagger: 0.06,
+        ease: 'power2.inOut',
       })
 
       // (3) Foto erscheint: scale 0.6→1, opacity 0→1, Blur-Overlay verliert Opacity
       tl.to(photoWrapRef.current, { opacity: 1, scale: 1, duration: 1.1, ease: 'power2.out' }, '-=0.5')
       tl.to(blurRef.current, { opacity: 0, duration: 1.1 }, '<')
 
-      // (4) Lichtkranz: rotierender Ring + feine Orbits um das Foto
-      tl.to(ringRef.current, { opacity: 1, duration: 0.8 }, '-=0.3')
+      // (4) Lichtkranz: Energielinien lösen sich auf, Sternenstaub + Ring erscheinen
+      tl.to(svgRef.current, { opacity: 0, duration: 0.9 }, '-=0.3')
+      tl.to(ringRef.current, { opacity: 1, duration: 0.8 }, '<')
       tl.to(orbitRef.current, { opacity: 1, duration: 0.8 }, '<')
 
       // (5) Headline + Mission-Statement
@@ -155,6 +141,7 @@ export function Scene06Reveal() {
       <div ref={darkenRef} className="absolute inset-0 bg-ink opacity-0" aria-hidden="true" />
 
       <svg
+        ref={svgRef}
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         className="pointer-events-none absolute inset-0 h-full w-full"
@@ -170,21 +157,14 @@ export function Scene06Reveal() {
             y1={point.y}
             x2={50}
             y2={50}
-            strokeWidth={0.25}
+            pathLength={1}
+            strokeDasharray={1}
+            strokeWidth={i % 3 === 0 ? 0.5 : 0.25}
             vectorEffect="non-scaling-stroke"
-            style={{ stroke: 'var(--color-mint)', opacity: 0.25 }}
-          />
-        ))}
-        {SCATTERED_NODES.map((point, i) => (
-          <circle
-            key={`node-${i}`}
-            ref={(el) => {
-              circleRefs.current[i] = el
+            style={{
+              stroke: i % 4 === 2 ? 'var(--color-violet)' : 'var(--color-mint)',
+              opacity: 0.3,
             }}
-            cx={point.x}
-            cy={point.y}
-            r={1.1}
-            style={{ fill: i % 2 === 0 ? 'var(--color-mint)' : 'var(--color-violet)' }}
           />
         ))}
       </svg>
@@ -195,16 +175,45 @@ export function Scene06Reveal() {
         </p>
 
         <div className="relative mt-6 flex h-[min(70vw,480px)] w-[min(70vw,480px)] items-center justify-center">
-          {/* feine SVG-Orbits: kleine Lichtpunkte, langsam rotierend */}
+          <style>{`
+            @keyframes stardust-twinkle {
+              0%, 100% { opacity: 0.2; transform: translate(-50%, -50%) scale(0.75); }
+              50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            }
+          `}</style>
+
+          {/* Sternenstaub-Kranz: viele winzige, funkelnde Partikel, langsam rotierend */}
           <div
             ref={orbitRef}
-            className="absolute inset-0 animate-spin opacity-0 [animation-duration:34s]"
+            className="absolute -inset-6 animate-spin opacity-0 [animation-duration:70s] motion-reduce:animate-none sm:-inset-10"
             aria-hidden="true"
           >
-            <span className="absolute top-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-mint" />
-            <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-violet" />
-            <span className="absolute top-1/2 left-0 h-1 w-1 -translate-y-1/2 rounded-full bg-mint" />
-            <span className="absolute top-1/2 right-0 h-1 w-1 -translate-y-1/2 rounded-full bg-violet" />
+            {STARDUST.map((p, i) => (
+              <span
+                key={i}
+                className="absolute rounded-full"
+                style={{
+                  left: `${p.xPct}%`,
+                  top: `${p.yPct}%`,
+                  width: p.size,
+                  height: p.size,
+                  background:
+                    p.color === 'violet'
+                      ? 'var(--color-violet)'
+                      : p.color === 'cream'
+                        ? 'var(--color-cream)'
+                        : 'var(--color-mint)',
+                  boxShadow: `0 0 ${p.size * 3}px ${
+                    p.color === 'violet' ? 'var(--color-glow-violet)' : 'var(--color-glow-mint)'
+                  }`,
+                  opacity: p.baseOpacity,
+                  transform: 'translate(-50%, -50%)',
+                  animation: prefersReducedMotion
+                    ? undefined
+                    : `stardust-twinkle ${p.duration}s ease-in-out ${p.delay}s infinite`,
+                }}
+              />
+            ))}
           </div>
 
           {/* rotierender Lichtkranz: conic-gradient, per mask zur Ringform */}
@@ -215,8 +224,8 @@ export function Scene06Reveal() {
               background:
                 'conic-gradient(from 0deg, var(--color-mint), var(--color-violet), transparent 70%)',
               WebkitMask:
-                'radial-gradient(closest-side, transparent 76%, black 78%, black 92%, transparent 94%)',
-              mask: 'radial-gradient(closest-side, transparent 76%, black 78%, black 92%, transparent 94%)',
+                'radial-gradient(closest-side, transparent 84%, black 86%, black 91%, transparent 93%)',
+              mask: 'radial-gradient(closest-side, transparent 84%, black 86%, black 91%, transparent 93%)',
             }}
             aria-hidden="true"
           />
