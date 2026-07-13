@@ -74,9 +74,17 @@ export function SiteHeader() {
           onClick={scrollToTop}
           data-cursor="hover"
           aria-label="Zurück zum Anfang"
-          className="font-display text-xl font-bold text-mint transition-opacity hover:opacity-80"
+          className="flex items-center gap-3 transition-opacity hover:opacity-80"
         >
-          YY
+          <img
+            src="/logo.svg"
+            alt=""
+            aria-hidden="true"
+            className="h-9 w-9 drop-shadow-[0_0_10px_var(--color-glow-mint)]"
+          />
+          <span className="hidden font-display text-base font-bold tracking-tight text-cream sm:block">
+            Yunus Yasar
+          </span>
         </button>
 
         <button
