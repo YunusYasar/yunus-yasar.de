@@ -164,7 +164,7 @@ export function Scene04Portfolio() {
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 text-center lg:text-left">
         <h2 className="font-display text-4xl text-cream sm:text-5xl lg:text-6xl">
-          Sieben Projekte. Sieben Geschichten.
+          Projekte.
         </h2>
       </div>
 

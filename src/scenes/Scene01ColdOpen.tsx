@@ -17,7 +17,6 @@ export function Scene01ColdOpen() {
   const sectionRef = useRef<HTMLElement>(null)
   const orbRef = useRef<HTMLDivElement>(null)
   const wordRefs = useRef<HTMLSpanElement[]>([])
-  const initLineRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
 
   const prefersReducedMotion = useReducedMotion()
@@ -26,7 +25,6 @@ export function Scene01ColdOpen() {
     sectionRef,
     (tl) => {
       gsap.set(wordRefs.current, { opacity: 0, y: 28, filter: 'blur(6px)' })
-      gsap.set(initLineRef.current, { opacity: 0, y: 8 })
 
       tl.to(wordRefs.current, {
         opacity: 1,
@@ -36,7 +34,6 @@ export function Scene01ColdOpen() {
         stagger: 0.35,
         ease: 'power2.out',
       })
-        .to(initLineRef.current, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, '+=0.3')
         .to(orbRef.current, { scale: 1.15, duration: 1.2, ease: 'power2.out' }, '+=0.4')
         .to(hintRef.current, { opacity: 0, duration: 0.6, ease: 'power2.out' }, '<')
     },
@@ -117,9 +114,6 @@ export function Scene01ColdOpen() {
           </div>
         </div>
 
-        <div ref={initLineRef} className="font-mono text-sm text-muted">
-          {'> automatisierung.init()'}
-        </div>
       </div>
 
       <div
