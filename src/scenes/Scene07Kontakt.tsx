@@ -65,7 +65,7 @@ export function Scene07Kontakt() {
       </div>
 
       <div ref={footerRef} className="flex w-full max-w-xl flex-col items-center gap-3 text-center">
-        <span className="font-display text-2xl text-mint">YY</span>
+        <img src="/logo.png" alt="YY — Yunus Yasar" className="h-12 w-auto" />
         <p className="font-mono text-xs text-muted">
           © 2026 Yunus Yasar — handgebaut &amp; KI-beschleunigt
         </p>
