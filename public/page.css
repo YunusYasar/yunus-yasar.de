@@ -1,0 +1,246 @@
+/*
+ * Gemeinsames Stylesheet der statischen Unterseiten (Leistungen, Projekte,
+ * Über mich, Impressum, Datenschutz). Bewusst ohne Build-Schritt und ohne
+ * Webfonts: die Seiten sollen auch ohne JS und ohne das React-Bundle sofort
+ * lesbar sein — das ist ihr ganzer Zweck (Crawler + AI-Crawler).
+ * Farbtokens gespiegelt aus DESIGN.md / src/index.css.
+ */
+:root {
+  --ink: #050508;
+  --ink-2: #0a0a12;
+  --mint: #00e5a0;
+  --violet: #7c5cff;
+  --cream: #f4f4f0;
+  --muted: #8a8a96;
+  --line: rgba(244, 244, 240, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.7;
+  padding: 2rem 1.5rem 6rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+a {
+  color: var(--mint);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Sichtbarer Fokus — im React-Onepager fehlt er, hier nicht. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Navigation: Tap-Targets >= 44px, weil das im Onepager-Footer zu klein war. */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+}
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  color: var(--cream);
+}
+.site-nav a.home {
+  color: var(--mint);
+  margin-right: auto;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-bottom: 3rem;
+  max-width: 40em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 3rem 0 0.75rem;
+  color: var(--cream);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+  color: var(--mint);
+}
+
+p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+p strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+ul {
+  color: var(--muted);
+  margin: 0 0 1rem 1.25rem;
+}
+li {
+  margin-bottom: 0.5rem;
+}
+
+/* Karten für Leistungen und Projekte */
+.cards {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+@media (min-width: 640px) {
+  .cards.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+.card h3 {
+  margin-top: 0;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.project {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--line);
+}
+.project .tag {
+  color: var(--violet);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.project h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+/* Kundenstimmen */
+.quote {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--mint);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.quote p {
+  color: var(--cream);
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+.quote footer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+}
+.quote footer a {
+  display: inline;
+  min-height: 0;
+  margin: 0;
+}
+
+/* CTA-Block am Seitenende */
+.cta {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.cta a.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+  font-weight: 600;
+}
+.cta a.button:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+footer a {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 1.25rem;
+}
+footer a:hover {
+  color: var(--cream);
+}

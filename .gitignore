@@ -13,3 +13,7 @@ dist-ssr
 
 # Logs
 npm-debug.log*
+
+# Python (Prerender-Script)
+__pycache__/
+*.pyc

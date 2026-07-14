@@ -124,6 +124,8 @@ export function Scene03Stack() {
         src="/assets/bg-dataflow.webp"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover opacity-25"
       />
 
@@ -132,7 +134,7 @@ export function Scene03Stack() {
           ref={headlineRef}
           className="font-display text-4xl text-cream sm:text-5xl lg:text-6xl"
         >
-          Der Stack.
+          Was ich baue.
         </h2>
       </div>
 

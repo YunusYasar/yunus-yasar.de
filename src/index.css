@@ -1,18 +1,23 @@
 @import "tailwindcss";
 
-/* Fontsource: Space Grotesk (Display) */
-@import "@fontsource/space-grotesk/400.css";
-@import "@fontsource/space-grotesk/500.css";
-@import "@fontsource/space-grotesk/700.css";
+/* Fontsource — bewusst nur die Latin-Subsets: die Seite ist einsprachig deutsch.
+   Die vollen Pakete (400.css statt latin-400.css) ziehen zusätzlich Kyrillisch,
+   Griechisch, Vietnamesisch und Latin-Ext plus WOFF-Legacy-Fallbacks in den Build —
+   78 Font-Dateien / ~1 MB, von denen der Browser real nur eine Handvoll lädt. */
 
-/* Fontsource: Inter (Body) */
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/700.css";
+/* Space Grotesk (Display) */
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-700.css";
 
-/* Fontsource: JetBrains Mono (Terminal/Labels) */
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/500.css";
+/* Inter (Body) */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-700.css";
+
+/* JetBrains Mono (Terminal/Labels) */
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
 
 @theme {
   /* Farbwelt — DESIGN.md #2 */
@@ -47,6 +52,23 @@ body {
 ::selection {
   background-color: var(--color-mint);
   color: var(--color-ink);
+}
+
+/* Tastatur-Fokus. Bisher gab es im gesamten Onepager keine Fokus-Anzeige — wer
+   ohne Maus navigiert, sah nicht, wo er gerade steht. :focus-visible greift nur
+   bei Tastatur-Navigation, die Maus-Optik bleibt also unberührt. */
+:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Formularfelder setzen bewusst outline-none und zeigen den Fokus über die
+   Border — für Tastaturnutzer reicht das nicht, also hier zusätzlich. */
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 2px;
 }
 
 /* Standard-Cursor bleibt sichtbar als Fallback — CustomCursor legt sich nur

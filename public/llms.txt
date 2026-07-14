@@ -1,0 +1,84 @@
+# Yunus Yasar
+
+> Webentwickler und Gründer aus München. Baut Websites, Apps und KI-gestützte
+> Automatisierungs-Pipelines — und entwickelt mit "Social Media Assistant" ein
+> eigenes SaaS-Produkt, das Social Media für lokale Betriebe automatisiert.
+
+Yunus Yasar arbeitet seit mehreren Jahren als Webentwickler und bezeichnet sich als
+"Vibe-Coder": KI-gestützte Entwicklung, bei der KI-Agenten und Automatisierung den
+Großteil der Umsetzungsarbeit übernehmen. Sein Hauptwerkzeug ist Claude Code —
+KI-gestützte Entwicklung direkt im Terminal.
+
+Schwerpunkt ist München und Umgebung, Aufträge werden auch deutschlandweit remote
+umgesetzt.
+
+## Preise
+
+- **One-Page-Website**: 750 € bis 1.500 € zzgl. MwSt. Der Preis hängt von Umfang,
+  Funktionen (Kontaktformular, Buchungsstrecke, Galerie) und vorhandenen Texten/Bildern ab.
+- **Apps und Automatisierungs-Pipelines**: kein Listenpreis — der Aufwand hängt von den
+  angebundenen Systemen ab. Einschätzung auf Anfrage.
+- Die Angebote richten sich an Unternehmen und Gewerbetreibende. Alle Preise netto.
+
+## Leistungsumfang
+
+Bei Kundenprojekten kommt alles aus einer Hand: Entwicklung, Design, Texte, Fotos und
+Hosting. Ein Ansprechpartner von der ersten Skizze bis zur laufenden Seite.
+
+## Kundenstimmen
+
+- **MY Sanierung** (my-sanierung.de): "Yunus hat unsere Website genau so umgesetzt, wie wir
+  sie uns vorgestellt haben. Modern, professionell und bis ins Detail durchdacht. Die
+  Zusammenarbeit war schnell, unkompliziert und absolut zuverlässig. Klare Empfehlung!"
+- **Luxury Taxi Munich** (luxury-taxi-munich.com): "Absolute Spitzenarbeit! Unsere Website
+  sieht nicht nur hervorragend aus, sondern überzeugt auch technisch und in der
+  Benutzerfreundlichkeit. Vielen Dank für die großartige Zusammenarbeit!"
+- **AVA Hotels** (avahotels.de): "Professionell, zuverlässig und immer erreichbar. Yunus hat
+  unsere Erwartungen übertroffen und eine Website entwickelt, die unsere Firma perfekt
+  präsentiert. Jederzeit wieder!"
+
+## Profile
+
+- LinkedIn: https://www.linkedin.com/in/yunus-yasar/
+- GitHub: https://github.com/YunusYasar
+
+## Kontakt
+
+- Name: Yunus Yasar
+- Standort: München, Deutschland (vollständige Anschrift im Impressum)
+- E-Mail: kontakt@yunus-yasar.de
+- Telefon: +49 176 55502121
+- USt-ID: DE407631262
+- Website: https://yunus-yasar.de
+
+## Leistungen
+
+- **Websites**: Schnelle, präzise Web-Erlebnisse. Von der Idee bis zum Deploy.
+- **Apps**: Vom Prototyp zum Produkt. Mobile-first, ohne Umwege.
+- **KI-Agenten**: Autonome Helfer, die Aufgaben nicht nur anfangen, sondern zu Ende denken.
+- **Automatisierungs-Pipelines**: Daten fließen, Posts erscheinen, Systeme arbeiten — automatisiert.
+
+## Eigenes Produkt
+
+- **Social Media Assistant** (https://social-media-assistant.de): SaaS, das mit KI-Agenten
+  Social Media für lokale Betriebe übernimmt. Content-Erstellung mit KI im Stil des Betriebs,
+  automatische Planung und Veröffentlichung, Freigabe in Sekunden per WhatsApp.
+
+## Projekte
+
+- [Social Media Assistant](https://social-media-assistant.de): SaaS · KI-Automatisierung
+- [MY Sanierung](https://my-sanierung.de): Handwerk · Website
+- [Luxury Taxi Munich](https://luxury-taxi-munich.com): Taxi- und Mietwagenservice · Flughafentransfer München
+- [Lundh Reinigung](https://lundh-reinigung.de): Gebäudereinigung · Website — Standorte Bindlach und München
+- [Friseurbedarf Ince](https://friseurbedarf-ince.de): Handel · Lieferservice — Händler für Friseurbedarf, liefert das Sortiment direkt vor Ort
+- [Taxi Me & You](https://taximeandyou.eu): Taxi-, Mietwagen- und Chauffeurservice München
+- [Easy Clean GmbH](https://easy-clean.de): Gebäudereinigung · Website — Gebäudereinigungsservice aus München (Hotel-, Büro-, Glasreinigung)
+- [AVA Hotels](https://avahotels.de): Hotellerie · Website
+
+## Seiten
+
+- [Startseite](https://yunus-yasar.de/): Interaktive Scroll-Story über die Arbeitsweise
+- [Leistungen](https://yunus-yasar.de/leistungen.html): Was gebaut wird und wie
+- [Projekte](https://yunus-yasar.de/projekte.html): Die acht umgesetzten Projekte
+- [Über mich](https://yunus-yasar.de/ueber-mich.html): Person, Arbeitsweise, Werkzeuge
+- [Impressum](https://yunus-yasar.de/impressum.html): Rechtliche Angaben

@@ -7,7 +7,27 @@ npm run build
 ```
 
 Ergebnis liegt in `dist/` — enthält bereits alles aus `public/`
-(kontakt.php, impressum.html, datenschutz.html, favicons, og.jpg, Assets).
+(kontakt.php, impressum.html, datenschutz.html, leistungen.html, projekte.html,
+ueber-mich.html, page.css, robots.txt, sitemap.xml, llms.txt, .htaccess,
+favicons, og.jpg, Assets).
+
+### Wichtig: Der Build braucht Python + Playwright
+
+`npm run build` führt nach dem Vite-Build automatisch `python scripts/prerender.py` aus.
+Das Script lädt die gebaute Seite einmal in einem echten Browser und friert den
+gerenderten DOM in `dist/index.html` ein.
+
+**Warum:** Die Startseite ist eine React-SPA. Ohne diesen Schritt enthält das
+ausgelieferte HTML nur `<div id="root"></div>` — Googlebot rendert JavaScript und
+sieht den Inhalt trotzdem, aber GPTBot, PerplexityBot, ClaudeBot und CCBot tun das
+nicht. Für sie hätte die Seite exakt null Wörter.
+
+Der Snapshot wird bei Scroll-Position 0 genommen, inklusive der GSAP-Startstile.
+Optisch ändert sich dadurch **nichts** — der Cold Open bleibt exakt wie er ist.
+
+Voraussetzung: `python` im PATH und `pip install playwright` + `playwright install chromium`.
+Schlägt das Prerendering fehl, bricht der Build ab (Absicht — lieber kein Deploy als
+ein Deploy ohne Crawler-Inhalt).
 
 ## Upload (FTP, z. B. FileZilla)
 

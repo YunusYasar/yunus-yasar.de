@@ -1,3 +1,37 @@
 User-agent: *
 Allow: /
 Disallow: /kontakt.php
+
+# KI-Crawler ausdrücklich erlaubt — die Seite soll in AI Overviews,
+# ChatGPT, Perplexity und Copilot zitierfähig sein.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://yunus-yasar.de/sitemap.xml

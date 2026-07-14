@@ -1,10 +1,10 @@
 /**
  * Szene 4 — Das Werk / Portfolio (DESIGN.md #5)
- * Gestapelte Deck-Galerie: 7 echte Projekte als Browser-Mockups mit
+ * Gestapelte Deck-Galerie: 8 echte Projekte als Browser-Mockups mit
  * Live-Screenshots. Beim Scrollen schiebt sich die jeweils nächste Karte von
  * unten mit leichter Rotation über die vorige, die vorige dimmt ab. Ein fixer
  * Info-Block (Desktop: links, Mobile: oben) wechselt Titel/URL/Tag per
- * Opacity-Crossfade, ein Mono-Zähler „01 / 07" läuft mit.
+ * Opacity-Crossfade, ein Mono-Zähler „01 / 08" läuft mit.
  *
  * Ohne JS (prefers-reduced-motion) bleiben Karten und Info-Blöcke im
  * normalen Dokumentenfluss (lesbare, gestapelte Liste) — die Umschaltung auf
@@ -45,7 +45,7 @@ const PROJECTS: Project[] = [
     title: 'Luxury Taxi Munich',
     url: 'luxury-taxi-munich.com',
     href: 'https://luxury-taxi-munich.com',
-    tag: 'Business · Buchung',
+    tag: 'Taxi & Mietwagen · Buchung',
     img: '/portfolio/luxury-taxi.webp',
     alt: 'Screenshot der Luxury Taxi Munich Website',
   },
@@ -53,7 +53,7 @@ const PROJECTS: Project[] = [
     title: 'Lundh Reinigung',
     url: 'lundh-reinigung.de',
     href: 'https://lundh-reinigung.de',
-    tag: 'Dienstleistung · Website',
+    tag: 'Gebäudereinigung · Website',
     img: '/portfolio/lundh.webp',
     alt: 'Screenshot der Lundh Reinigung Website',
   },
@@ -61,7 +61,7 @@ const PROJECTS: Project[] = [
     title: 'Friseurbedarf Ince',
     url: 'friseurbedarf-ince.de',
     href: 'https://friseurbedarf-ince.de',
-    tag: 'E-Commerce',
+    tag: 'Handel · Lieferservice',
     img: '/portfolio/friseurbedarf-ince.webp',
     alt: 'Screenshot der Friseurbedarf Ince Website',
   },
@@ -69,9 +69,17 @@ const PROJECTS: Project[] = [
     title: 'Taxi Me & You',
     url: 'taximeandyou.eu',
     href: 'https://taximeandyou.eu',
-    tag: 'Business · Buchung',
+    tag: 'Taxi & Mietwagen · Buchung',
     img: '/portfolio/taximeandyou.webp',
     alt: 'Screenshot der Taxi Me & You Website',
+  },
+  {
+    title: 'Easy Clean GmbH',
+    url: 'easy-clean.de',
+    href: 'https://easy-clean.de',
+    tag: 'Gebäudereinigung · Website',
+    img: '/portfolio/easy-clean.webp',
+    alt: 'Screenshot der Easy Clean GmbH Website',
   },
   {
     title: 'AVA Hotels',
@@ -83,8 +91,15 @@ const PROJECTS: Project[] = [
   },
 ]
 
-// Alternierende Rotation ±2–4deg für die jeweils einlaufende Karte (Index 1..6).
+// Alternierende Rotation ±2–4deg für die jeweils einlaufende Karte.
+// Wird zyklisch angewendet, damit ein neues Projekt in PROJECTS nicht stillschweigend
+// ohne Rotation einläuft (rotate: undefined).
 const ENTRY_ROTATIONS = [3, -3, 4, -2, 3, -4]
+const entryRotation = (i: number) => ENTRY_ROTATIONS[(i - 1) % ENTRY_ROTATIONS.length]
+
+// Der Zähler („01 / 08") folgt der Länge von PROJECTS — nie wieder eine hart
+// verdrahtete Gesamtzahl, die beim nächsten Projekt falsch wird.
+const TOTAL = String(PROJECTS.length).padStart(2, '0')
 
 export function Scene04Portfolio() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -127,11 +142,11 @@ export function Scene04Portfolio() {
       cards.forEach((card, i) => {
         gsap.set(card, { zIndex: i + 1 })
         if (i > 0) {
-          gsap.set(card, { yPercent: 130, scale: 0.95, rotate: ENTRY_ROTATIONS[i - 1] })
+          gsap.set(card, { yPercent: 130, scale: 0.95, rotate: entryRotation(i) })
         }
       })
 
-      if (counterRef.current) counterRef.current.textContent = '01 / 07'
+      if (counterRef.current) counterRef.current.textContent = `01 / ${TOTAL}`
       let lastIndex = 0
 
       for (let i = 1; i < PROJECTS.length; i += 1) {
@@ -149,12 +164,14 @@ export function Scene04Portfolio() {
         if (index !== lastIndex) {
           lastIndex = index
           if (counterRef.current) {
-            counterRef.current.textContent = `${String(index + 1).padStart(2, '0')} / 07`
+            counterRef.current.textContent = `${String(index + 1).padStart(2, '0')} / ${TOTAL}`
           }
         }
       })
     },
-    { end: '+=500%' },
+    // Scrollstrecke pro Kartenwechsel konstant halten (~83vh), statt einer festen
+    // Gesamtlänge: sonst wird jeder Wechsel hektischer, sobald ein Projekt dazukommt.
+    { end: `+=${(PROJECTS.length - 1) * 83}%` },
   )
 
   return (
@@ -218,7 +235,7 @@ export function Scene04Portfolio() {
         ref={counterRef}
         className="pointer-events-none absolute right-6 bottom-8 font-mono text-xs uppercase tracking-[0.2em] text-muted lg:right-16"
       >
-        01 / 07
+        01 / {TOTAL}
       </span>
     </section>
   )

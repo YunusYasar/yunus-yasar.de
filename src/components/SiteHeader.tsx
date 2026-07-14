@@ -76,7 +76,7 @@ export function SiteHeader() {
           aria-label="Zurück zum Anfang"
           className="flex items-center gap-3 transition-opacity hover:opacity-80"
         >
-          <img src="/logo.png" alt="" aria-hidden="true" className="h-9 w-auto" />
+          <img src="/logo.png" alt="" aria-hidden="true" width={240} height={157} className="h-9 w-auto" />
           <span className="hidden font-display text-base font-bold tracking-tight text-cream sm:block">
             Yunus Yasar
           </span>

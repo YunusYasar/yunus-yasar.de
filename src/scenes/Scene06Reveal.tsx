@@ -238,6 +238,10 @@ export function Scene06Reveal() {
             <img
               src="/assets/portrait-reveal.jpg"
               alt="Yunus Yasar"
+              width={1000}
+              height={1000}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
             {/* Unschärfe-Overlay: startet ohne JS unsichtbar (kein Blur = lesbares Foto) */}
