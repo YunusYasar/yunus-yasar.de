@@ -44,8 +44,8 @@ const EDGES: GraphEdge[] = [
   { from: 'e', to: 'done' },
 ]
 
-const RECT_W = 128
-const RECT_H = 56
+const RECT_W = 180
+const RECT_H = 74
 
 function getNode(id: string): GraphNode {
   const node = NODES.find((n) => n.id === id)
@@ -201,7 +201,7 @@ export function Scene02Funke() {
                       y={node.y}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      className="fill-cream font-mono text-[16px] uppercase tracking-[0.1em]"
+                      className="fill-cream font-mono text-[32px] uppercase tracking-[0.06em]"
                     >
                       {node.label}
                     </text>
